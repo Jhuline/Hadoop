@@ -1,0 +1,13 @@
+services:
+  zookeeper:
+    ports: !reset []
+  kafka:
+    ports: !reset []
+  spark-master:
+    ports: !reset []
+    volumes:
+      - ./netmonitor:/exam
+  spark-worker:
+    ports: !reset []
+    volumes:
+      - ./netmonitor:/exam

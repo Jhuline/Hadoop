@@ -1,3 +1,9 @@
+## Examen final de Big Data — Jhuline Silva
+
+[Conectividad de sondas RIPE Atlas por país](README-examen.md) incluye el código, el procedimiento de ejecución y el enlace al dashboard.
+
+---
+
 # Hadoop / Docker Compose by @juliopez
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18968437.svg)](https://doi.org/10.5281/zenodo.18968437)

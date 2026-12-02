@@ -1,0 +1,6 @@
+<ivysettings>
+  <settings defaultResolver="maven"/>
+  <resolvers>
+    <ibiblio name="maven" m2compatible="true" root="https://repo.maven.apache.org/maven2/"/>
+  </resolvers>
+</ivysettings>
