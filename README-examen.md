@@ -6,6 +6,8 @@ Proyecto final de Big Data de Jhuline Silva. El proyecto consulta RIPE Atlas par
 
 [Informe técnico (PDF)](docs/informe-tecnico.pdf)
 
+[Video de la demostración](https://youtu.be/jvebS4k-ih0)
+
 ## Flujo de datos
 
 El productor consulta la API de RIPE Atlas y publica un mensaje por sonda en Kafka. Spark lee el tópico por lotes, agrupa los registros por país y guarda los indicadores como JSON en una carpeta compartida entre Docker y la instancia EC2. Los resultados se transfieren a Google Sheets para visualizarlos en Data Studio.
