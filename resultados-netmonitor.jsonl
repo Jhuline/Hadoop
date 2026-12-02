@@ -1,5 +1,5 @@
-{"captured_at_utc":"2026-12-01T22:25:40.985573+00:00","country":"PE","probes":32,"connected_probes":26,"ipv6_evaluated":5,"ipv6_working":4,"connected_pct":81.25,"ipv6_working_pct":80.0}
-{"captured_at_utc":"2026-12-01T22:25:40.985573+00:00","country":"AR","probes":103,"connected_probes":88,"ipv6_evaluated":46,"ipv6_working":35,"connected_pct":85.44,"ipv6_working_pct":76.09}
-{"captured_at_utc":"2026-12-01T22:25:40.985573+00:00","country":"BR","probes":179,"connected_probes":138,"ipv6_evaluated":93,"ipv6_working":88,"connected_pct":77.09,"ipv6_working_pct":94.62}
-{"captured_at_utc":"2026-12-01T22:25:40.985573+00:00","country":"CL","probes":136,"connected_probes":84,"ipv6_evaluated":36,"ipv6_working":31,"connected_pct":61.76,"ipv6_working_pct":86.11}
-{"captured_at_utc":"2026-12-01T22:25:40.985573+00:00","country":"CO","probes":55,"connected_probes":45,"ipv6_evaluated":19,"ipv6_working":16,"connected_pct":81.82,"ipv6_working_pct":84.21}
+{"captured_at_utc":"2026-12-02T02:25:36.825172+00:00","country":"BR","probes":179,"connected_probes":139,"ipv6_evaluated":95,"ipv6_working":90,"connected_pct":77.65,"ipv6_working_pct":94.74}
+{"captured_at_utc":"2026-12-02T02:25:36.825172+00:00","country":"CO","probes":55,"connected_probes":45,"ipv6_evaluated":19,"ipv6_working":16,"connected_pct":81.82,"ipv6_working_pct":84.21}
+{"captured_at_utc":"2026-12-02T02:25:36.825172+00:00","country":"PE","probes":32,"connected_probes":26,"ipv6_evaluated":5,"ipv6_working":4,"connected_pct":81.25,"ipv6_working_pct":80.0}
+{"captured_at_utc":"2026-12-02T02:25:36.825172+00:00","country":"AR","probes":103,"connected_probes":88,"ipv6_evaluated":46,"ipv6_working":35,"connected_pct":85.44,"ipv6_working_pct":76.09}
+{"captured_at_utc":"2026-12-02T02:25:36.825172+00:00","country":"CL","probes":136,"connected_probes":86,"ipv6_evaluated":35,"ipv6_working":30,"connected_pct":63.24,"ipv6_working_pct":85.71}

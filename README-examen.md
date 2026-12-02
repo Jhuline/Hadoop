@@ -2,7 +2,7 @@
 
 Proyecto final de Big Data de Jhuline Silva. El proyecto consulta RIPE Atlas para comparar el estado de las sondas públicas en Argentina, Brasil, Chile, Colombia y Perú.
 
-[Ver el dashboard de Data Studio](https://datastudio.google.com/reporting/b23e8ad1-3c0c-48a5-9bb5-a790f9c1c80a)
+[Ver el dashboard de Looker Studio](https://datastudio.google.com/reporting/b23e8ad1-3c0c-48a5-9bb5-a790f9c1c80a)
 
 [Informe técnico (PDF)](docs/informe-tecnico.pdf)
 
@@ -10,16 +10,16 @@ Proyecto final de Big Data de Jhuline Silva. El proyecto consulta RIPE Atlas par
 
 ## Flujo de datos
 
-El productor consulta la API de RIPE Atlas y publica un mensaje por sonda en Kafka. Spark lee el tópico por lotes, agrupa los registros por país y guarda los indicadores como JSON en una carpeta compartida entre Docker y la instancia EC2. Los resultados se transfieren a Google Sheets para visualizarlos en Data Studio.
+El productor consulta la API de RIPE Atlas y publica un mensaje por sonda con `kafka-console-producer`. Cada captura usa un tópico independiente con una partición. Spark lee el tópico por lotes, agrupa los registros por país y guarda los indicadores como JSON en una carpeta compartida entre Docker y la instancia EC2. Los resultados se transfieren a Google Sheets para visualizarlos en Looker Studio.
 
 - **Sondas conectadas (%)**. Sondas conectadas divididas por el total de sondas públicas incluidas con estado conectado o desconectado.
 - **IPv6 funcional (%)**. Sondas conectadas con IPv6 funcional divididas por las sondas conectadas con una evaluación IPv6 disponible.
 
-La prueba del 1 de diciembre de 2026 incluyó 505 sondas. Para Chile, el primer indicador fue 61,76 % (84 de 136) y el segundo fue 86,11 % (31 de 36). Los resultados describen las sondas observadas y su estado en la consulta.
+La consulta del video se ejecutó el **2 de diciembre de 2026 a las 02:25:36 UTC (1 de diciembre a las 23:25:36 en Chile)** e incluyó 505 sondas. Para Chile, el primer indicador fue **63,24 % (86 de 136)** y el segundo fue **85,71 % (30 de 35)**. Esta es la consulta que documentan el informe y los archivos de ejemplo.
 
 ## Reproducir la prueba en EC2
 
-Con Docker, Docker Compose y Python 3 instalados, ejecuta estos comandos desde la raíz del fork, donde están `docker-compose.yml` y `compose.exam.yml`.
+Con Docker, Docker Compose v2 con soporte de `!reset` y Python 3 instalados, ejecuta estos comandos desde la raíz del fork, donde están `docker-compose.yml` y `compose.exam.yml`. La prueba usó Docker Compose **2.40.3**.
 
 ```bash
 mkdir -p netmonitor/results
@@ -51,7 +51,7 @@ sudo docker exec spark-master /spark/bin/spark-submit \
 cat "netmonitor/results/$topic"/part-*.json
 ```
 
-Dentro del contenedor, el resultado queda en `/exam/results/`. Desde la EC2 se accede a los mismos archivos en `netmonitor/results/`. La muestra de esta ejecución está en [JSON](resultados-netmonitor.jsonl) y [CSV](resultados-netmonitor.csv). Para la visualización se importó el CSV a la pestaña **Resultados** de Google Sheets y se conectó esa pestaña a Data Studio.
+Dentro del contenedor, el resultado queda en `/exam/results/`. Desde la EC2 se accede a los mismos archivos en `netmonitor/results/`. La consulta del video dejó la [parte JSON original](netmonitor/results/netmonitor-20261202-022536/part-00000-1f6e27ba-90e5-4396-9ead-9f137951dcf3-c000.json) y el marcador [`_SUCCESS`](netmonitor/results/netmonitor-20261202-022536/_SUCCESS). La misma captura está disponible como [JSONL](resultados-netmonitor.jsonl) y [CSV](resultados-netmonitor.csv). La primera carga de Sheets se hizo con una importación manual. La consulta del video se publicó con el proceso automatizado.
 
 ## Actualizar Google Sheets desde la EC2
 
@@ -66,7 +66,30 @@ export NETMONITOR_SHEETS_URL NETMONITOR_TOKEN
 bash netmonitor/actualizar.sh
 ```
 
-La prueba del 1 de diciembre a las 21:43 de Chile (2 de diciembre a las 00:43 UTC) publicó 505 mensajes en Kafka y confirmó la escritura de cinco filas en Sheets. Para comprobar la consulta nueva en la demostración, revisa la fecha en la hoja y usa **Actualizar datos** en Data Studio si el informe todavía muestra los valores anteriores.
+La automatización de la consulta del video confirmó la actualización de cinco filas en Sheets. Verifica la hora de consulta en la hoja y usa **Actualizar datos** en Looker Studio si el informe todavía muestra los valores anteriores.
+
+## Validación de la consulta del video
+
+El tópico `netmonitor-20261202-022536` tiene una partición, con offset inicial **0** y offset final exclusivo **505**. La suma de `probes` en el JSON dio **505** (103 + 179 + 136 + 55 + 32). Se recalcularon los diez porcentajes desde los conteos y se comprobó que las cinco filas coincidían con Google Sheets. Para Chile, **86 ÷ 136 × 100 = 63,24 %** y **30 ÷ 35 × 100 = 85,71 %**.
+
+Desde la raíz del proyecto, puedes repetir el cálculo independiente:
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+rows = [json.loads(line) for line in Path("resultados-netmonitor.jsonl").read_text().splitlines()]
+assert len(rows) == 5
+assert sum(row["probes"] for row in rows) == 505
+for row in sorted(rows, key=lambda row: row["country"]):
+    connected = round(100 * row["connected_probes"] / row["probes"], 2)
+    ipv6 = round(100 * row["ipv6_working"] / row["ipv6_evaluated"], 2)
+    assert connected == row["connected_pct"]
+    assert ipv6 == row["ipv6_working_pct"]
+    print(row["country"], connected, ipv6)
+PY
+```
 
 ## Fuentes
 
